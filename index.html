@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গ্রাম সেবা</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f0f7f1;color:#1e293b
+}
+.app{
+  max-width:480px;margin:auto;min-height:100vh;
+  background:#f7faf7;padding-bottom:75px
+}
+header{
+  background:linear-gradient(135deg,#087d39,#16a34a);
+  color:white;padding:20px;border-radius:0 0 22px 22px
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.small{font-size:13px;margin-top:5px}
+select{
+  padding:8px;border-radius:12px;border:0;margin-top:14px;
+  width:100%;font-size:15px
+}
+.search{margin:15px 0}
+.search input{
+  width:100%;padding:13px;border-radius:12px;
+  border:1px solid #ddd;font-size:16px
+}
+.banner{
+  background:linear-gradient(120deg,#d9fbe4,#fff);
+  margin:15px;padding:20px;border-radius:18px;
+  color:#166534
+}
+.banner h2{font-size:22px;margin-bottom:8px}
+.banner p{font-size:14px;line-height:1.6}
+.section-title{padding:12px 15px;font-size:20px;font-weight:bold}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;padding:10px 15px
+}
+.service{
+  background:white;padding:15px 8px;text-align:center;
+  border-radius:16px;box-shadow:0 2px 8px #00000008;
+  cursor:pointer;border:1px solid #e7eee8;
+  transition:.2s
+}
+.service:hover{transform:translateY(-3px)}
+.service .icon{font-size:30px}
+.service h3{font-size:14px;margin-top:8px}
+.content{padding:15px}
+.card{
+  background:white;border-radius:16px;padding:15px;
+  margin-bottom:12px;border:1px solid #e5eee5
+}
+.card h3{margin-bottom:10px;color:#15803d}
+.card p{font-size:15px;line-height:1.8}
+button{
+  background:#15803d;color:white;border:0;padding:12px;
+  border-radius:12px;font-size:15px;cursor:pointer
+}
+button:hover{opacity:.9}
+.full{width:100%;margin-top:10px}
+.secondary{background:#e8f5e9;color:#166534}
+input,textarea{
+  padding:12px;border:1px solid #ddd;border-radius:12px;
+  width:100%;font-size:15px;margin:7px 0
+}
+textarea{min-height:90px}
+.page{display:none}
+.page.active{display:block}
+.home.active{display:block}
+nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  max-width:480px;width:100%;background:white;
+  display:flex;justify-content:space-around;
+  padding:10px 5px;border-top:1px solid #ddd;
+  z-index:5
+}
+nav button{
+  background:white;color:#64748b;padding:8px 10px;
+  font-size:13px
+}
+nav button.selected{color:#15803d}
+.back{margin-bottom:15px}
+.notice{background:#fff7d6;padding:13px;border-radius:12px}
+.post{border-bottom:1px solid #eee;padding:12px 0}
+footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="top">
+    <div>
+      <div class="logo">🌾 গ্রাম সেবা</div>
+      <div class="small">স্মার্ট গ্রাম, সমৃদ্ধ বাংলাদেশ</div>
+    </div>
+    <div>🔔</div>
+  </div>
+  <select id="village">
+    <option>আমার গ্রাম নির্বাচন করুন</option>
+    <option>বাঞ্ছারামপুর</option>
+    <option>সোনারামপুর</option>
+    <option>ফেরাজীকান্দি</option>
+  </select>
+</header>
+
+<!-- HOME -->
+<section class="home page active" id="home">
+  <div class="search">
+    <input id="search" placeholder="🔍 কোন সেবা খুঁজছেন?" oninput="filterServices()">
+  </div>
+
+  <div class="banner">
+    <h2>গ্রামের মানুষের ডিজিটাল সেবা</h2>
+    <p>কৃষি, চিকিৎসা, বাজার, চাকরি ও জরুরি সেবা এখন এক জায়গায়।</p>
+  </div>
+
+  <div class="section-title">আমাদের সেবাসমূহ</div>
+  <div class="grid" id="serviceGrid">
+
+    <div class="service" data-name="কৃষি" onclick="openPage('agriculture')">
+      <div class="icon">🌱</div><h3>কৃষি সেবা</h3>
+    </div>
+
+    <div class="service" data-name="ডাক্তার স্বাস্থ্য" onclick="openPage('health')">
+      <div class="icon">🩺</div><h3>ডাক্তার ও স্বাস্থ্য</h3>
+    </div>
+
+    <div class="service" data-name="বাজার" onclick="openPage('market')">
+      <div class="icon">🛒</div><h3>গ্রামের বাজার</h3>
+    </div>
+
+    <div class="service" data-name="চাকরি কাজ" onclick="openPage('jobs')">
+      <div class="icon">💼</div><h3>চাকরি ও কাজ</h3>
+    </div>
+
+    <div class="service" data-name="সরকারি সেবা" onclick="openPage('government')">
+      <div class="icon">🏛️</div><h3>সরকারি সেবা</h3>
+    </div>
+
+    <div class="service" data-name="জরুরি রক্ত আগুন" onclick="openPage('emergency')">
+      <div class="icon">🚨</div><h3>জরুরি সেবা</h3>
+    </div>
+
+    <div class="service" data-name="শিক্ষা" onclick="openPage('education')">
+      <div class="icon">📚</div><h3>শিক্ষা</h3>
+    </div>
+
+    <div class="service" data-name="খবর" onclick="openPage('news')">
+      <div class="icon">📰</div><h3>গ্রামের খবর</h3>
+    </div>
+
+    <div class="service" data-name="যোগাযোগ" onclick="openPage('profile')">
+      <div class="icon">👤</div><h3>প্রোফাইল</h3>
+    </div>
+
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <h3>📢 গ্রামের ঘোষণা</h3>
+      <p>গ্রামের সকল গুরুত্বপূর্ণ ঘোষণা এখানে দেখতে পারবেন।</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGRICULTURE -->
+<section class="page" id="agriculture">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>🌱 কৃষি সেবা</h3>
+      <p>কৃষকদের প্রয়োজনীয় তথ্য ও সহায়তা।</p>
+    </div>
+    <div class="card">
+      <h3>🌾 ফসলের রোগ</h3>
+      <p>ফসলের রোগ সম্পর্কে জানতে কৃষি কর্মকর্তার পরামর্শ নিন।</p>
+      <button class="full" onclick="callNumber('16123')">কৃষি হেল্পলাইন ১৬১২৩</button>
+    </div>
+    <div class="card">
+      <h3>🌦️ আবহাওয়া</h3>
+      <p>চাষাবাদের আগে আবহাওয়ার তথ্য যাচাই করুন।</p>
+      <button class="full secondary" onclick="window.open('https://www.bmd.gov.bd/','_blank')">আবহাওয়ার তথ্য</button>
+    </div>
+    <div class="card">
+      <h3>💡 কৃষি পরামর্শ</h3>
+      <p>বীজ, সার, সেচ ও ফসল পরিচর্যার তথ্য স্থানীয় কৃষি অফিস থেকে নিন।</p>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH -->
+<section class="page" id="health">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>🩺 ডাক্তার ও স্বাস্থ্যসেবা</h3>
+      <p>স্বাস্থ্যসেবা ও জরুরি চিকিৎসা সহায়তার তথ্য।</p>
+    </div>
+    <div class="card">
+      <h3>☎️ স্বাস্থ্য হেল্পলাইন</h3>
+      <p>স্বাস্থ্য বিষয়ক পরামর্শের জন্য যোগাযোগ করুন।</p>
+      <button class="full" onclick="callNumber('16263')">স্বাস্থ্য বাতায়ন ১৬২৬৩</button>
+    </div>
+    <div class="card">
+      <h3>🚑 অ্যাম্বুলেন্স</h3>
+      <p>আপনার এলাকার অ্যাম্বুলেন্স নম্বর প্রোফাইলে যোগ করুন।</p>
+      <button class="full secondary" onclick="openPage('emergency')">জরুরি সেবা দেখুন</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="page" id="market">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>🛒 গ্রামের বাজার</h3>
+      <p>গ্রামের পণ্য কিনুন ও বিক্রি করুন।</p>
+    </div>
+    <div class="card">
+      <h3>নতুন পণ্য পোস্ট করুন</h3>
+      <input id="productName" placeholder="পণ্যের নাম">
+      <input id="productPrice" placeholder="দাম (টাকা)" type="number">
+      <input id="sellerPhone" placeholder="মোবাইল নম্বর" type="tel">
+      <button class="full" onclick="addProduct()">পণ্য পোস্ট করুন</button>
+    </div>
+    <div class="card">
+      <h3>📦 বাজারের পণ্য</h3>
+      <div id="products"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="page" id="jobs">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>💼 চাকরি ও কাজ</h3>
+      <p>স্থানীয় চাকরি ও শ্রমিক খোঁজার ব্যবস্থা।</p>
+    </div>
+    <div class="card">
+      <h3>👷 কাজ খুঁজছেন?</h3>
+      <p>রাজমিস্ত্রি, ইলেকট্রিশিয়ান, কৃষিশ্রমিকসহ স্থানীয় কাজের তথ্য যোগ করা যাবে।</p>
+    </div>
+    <div class="card">
+      <h3>📋 চাকরির তথ্য</h3>
+      <p>চাকরির বিজ্ঞপ্তি যাচাই করে আবেদন করুন।</p>
+      <button class="full secondary" onclick="window.open('https://www.bdjobs.com/','_blank')">চাকরি খুঁজুন</button>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNMENT -->
+<section class="page" id="government">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>🏛️ সরকারি সেবা</h3>
+      <p>সরকারি ওয়েবসাইটের মাধ্যমে প্রয়োজনীয় সেবা নিন।</p>
+    </div>
+    <div class="card">
+      <h3>🪪 জাতীয় পরিচয়পত্র</h3>
+      <button class="full secondary" onclick="window.open('https://services.nidw.gov.bd/','_blank')">NID সেবা</button>
+    </div>
+    <div class="card">
+      <h3>📄 জন্ম নিবন্ধন</h3>
+      <button class="full secondary" onclick="window.open('https://bdris.gov.bd/','_blank')">জন্ম নিবন্ধন</button>
+    </div>
+    <div class="card">
+      <h3>🏢 ইউনিয়ন পরিষদ</h3>
+      <p>ইউনিয়ন পরিষদের তথ্য, নোটিশ ও যোগাযোগ নম্বর এখানে যোগ করা যাবে।</p>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<section class="page" id="emergency">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>🚨 জরুরি সেবা</h3>
+      <p>জরুরি অবস্থায় প্রয়োজনীয় নম্বরে যোগাযোগ করুন।</p>
+    </div>
+    <div class="card">
+      <h3>🚓 জাতীয় জরুরি সেবা</h3>
+      <button class="full" onclick="callNumber('999')">কল করুন ৯৯৯</button>
+    </div>
+    <div class="card">
+      <h3>🩸 রক্তদাতা</h3>
+      <p>রক্তদাতা খুঁজতে স্থানীয় হাসপাতাল বা নির্ভরযোগ্য রক্তদাতা সংগঠনের সঙ্গে যোগাযোগ করুন।</p>
+    </div>
+    <div class="card">
+      <h3>🔥 আগুন লাগলে</h3>
+      <button class="full" onclick="callNumber('999')">জরুরি কল ৯৯৯</button>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="page" id="education">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>📚 শিক্ষা</h3>
+      <p>শিক্ষার্থী ও অভিভাবকদের জন্য শিক্ষামূলক তথ্য।</p>
+    </div>
+    <div class="card">
+      <h3>🎓 শিক্ষামূলক ওয়েবসাইট</h3>
+      <button class="full secondary" onclick="window.open('https://www.teachers.gov.bd/','_blank')">শিক্ষা বিষয়ক তথ্য</button>
+    </div>
+    <div class="card">
+      <h3>📝 শিক্ষার্থীদের নোটিশ</h3>
+      <p>পরীক্ষা, ভর্তি, বৃত্তি ও শিক্ষাপ্রতিষ্ঠানের নোটিশ এখানে যোগ করা যাবে।</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>📰 গ্রামের খবর</h3>
+      <p>গ্রামের গুরুত্বপূর্ণ সংবাদ ও ঘোষণা।</p>
+    </div>
+    <div class="card">
+      <h3>📢 ঘোষণা পোস্ট করুন</h3>
+      <textarea id="newsText" placeholder="গ্রামের খবর লিখুন"></textarea>
+      <button class="full" onclick="addNews()">খবর পোস্ট করুন</button>
+    </div>
+    <div class="card">
+      <h3>🗞️ খবরসমূহ</h3>
+      <div id="newsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="content">
+    <button class="back secondary" onclick="goHome()">← ফিরে যান</button>
+    <div class="card">
+      <h3>👤 আমার প্রোফাইল</h3>
+      <input id="userName" placeholder="আপনার নাম">
+      <input id="userVillage" placeholder="গ্রামের নাম">
+      <input id="userPhone" placeholder="মোবাইল নম্বর" type="tel">
+      <button class="full" onclick="saveProfile()">প্রোফাইল সংরক্ষণ</button>
+    </div>
+    <div class="card">
+      <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
+      <p>গ্রাম সেবা — গ্রামের মানুষের জন্য ডিজিটাল সেবা।</p>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <button id="navHome" class="selected" onclick="goHome()">🏠<br>হোম</button>
+  <button onclick="openPage('market')">🛒<br>বাজার</button>
+  <button onclick="openPage('news')">📰<br>খবর</button>
+  <button onclick="openPage('profile')">👤<br>প্রোফাইল</button>
+</nav>
+
+<footer>গ্রাম সেবা © ২০২৬</footer>
+</div>
+
+<script>
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('navHome').classList.remove('selected');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  document.getElementById('navHome').classList.add('selected');
+  window.scrollTo(0,0);
+}
+function callNumber(number){
+  window.location.href='tel:'+number;
+}
+function filterServices(){
+  const value=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.service').forEach(s=>{
+    s.style.display=s.dataset.name.toLowerCase().includes(value)?'block':'none';
+  });
+}
+function addProduct(){
+  const name=document.getElementById('productName').value.trim();
+  const price=document.getElementById('productPrice').value;
+  const phone=document.getElementById('sellerPhone').value.trim();
+  if(!name||!price||!phone){alert('সব তথ্য পূরণ করুন');return;}
+  const items=JSON.parse(localStorage.getItem('products')||'[]');
+  items.unshift({name,price,phone});
+  localStorage.setItem('products',JSON.stringify(items));
+  document.getElementById('productName').value='';
+  document.getElementById('productPrice').value='';
+  document.getElementById('sellerPhone').value='';
+  renderProducts();
+  alert('পণ্য পোস্ট হয়েছে');
+}
+function renderProducts(){
+  const items=JSON.parse(localStorage.getItem('products')||'[]');
+  document.getElementById('products').innerHTML=items.map(p=>
+    `<div class="post"><b>${escapeHTML(p.name)}</b><p>দাম: ${escapeHTML(p.price)} টাকা</p><p>☎️ ${escapeHTML(p.phone)}</p><a href="tel:${encodeURIComponent(p.phone)}"><button>কল করুন</button></a></div>`
+  ).join('')||'এখনো কোনো পণ্য পোস্ট করা হয়নি';
+}
+function addNews(){
+  const txt=document.getElementById('newsText').value.trim();
+  if(!txt){alert('খবর লিখুন');return;}
+  const items=JSON.parse(localStorage.getItem('news')||'[]');
+  items.unshift(txt);
+  localStorage.setItem('news',JSON.stringify(items));
+  document.getElementById('newsText').value='';
+  renderNews();
+  alert('খবর পোস্ট হয়েছে');
+}
+function renderNews(){
+  const items=JSON.parse(localStorage.getItem('news')||'[]');
+  document.getElementById('newsList').innerHTML=items.map(n=>
+    `<div class="post">${escapeHTML(n)}</div>`
+  ).join('')||'এখনো কোনো খবর নেই';
+}
+function saveProfile(){
+  const profile={
+    name:document.getElementById('userName').value.trim(),
+    village:document.getElementById('userVillage').value.trim(),
+    phone:document.getElementById('userPhone').value.trim()
+  };
+  localStorage.setItem('profile',JSON.stringify(profile));
+  alert('প্রোফাইল সংরক্ষণ হয়েছে');
+}
+function loadProfile(){
+  const p=JSON.parse(localStorage.getItem('profile')||'{}');
+  document.getElementById('userName').value=p.name||'';
+  document.getElementById('userVillage').value=p.village||'';
+  document.getElementById('userPhone').value=p.phone||'';
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+renderProducts();
+renderNews();
+loadProfile();
+</script>
+</body>
+</html>
